@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="player_live">LIVE</string>
+    <string name="player_buffering">Loading…</string>
+    <string name="player_paused">Paused</string>
+    <string name="player_error">Playback failed</string>
+    <string name="player_close">Close the player</string>
+    <string name="player_open">Open the player</string>
+    <string name="player_skip_back">Back %1$d seconds</string>
+    <string name="player_skip_forward">Forward %1$d seconds</string>
+    <string name="player_progress">Playback position</string>
+    <!-- Shown under the bar and in the mini player; screen readers get player_remaining_spoken (mini player) or player_progress_state (full player). -->
+    <string name="player_remaining_short">-%1$s</string>
+    <string name="player_remaining_spoken">%1$d min remaining</string>
+    <string name="player_progress_state">%1$s elapsed, %2$s remaining</string>
+</resources>

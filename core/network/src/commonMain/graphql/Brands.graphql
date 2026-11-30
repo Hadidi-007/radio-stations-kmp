@@ -1,0 +1,20 @@
+query Brands {
+    brands {
+        id
+        title
+        baseline
+        liveStream
+        webRadios {
+            id
+            title
+            description
+            liveStream
+        }
+        localRadios {
+            id
+            title
+            description
+            liveStream
+        }
+    }
+}

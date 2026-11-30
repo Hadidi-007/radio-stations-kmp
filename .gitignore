@@ -1,0 +1,24 @@
+# Build outputs
+build/
+.gradle/
+.kotlin/
+
+# Machine specific configuration and secrets (SDK path, Open API key)
+local.properties
+
+# IDEs
+.idea/
+*.iml
+.DS_Store
+
+# Android
+*.apk
+*.aab
+*.jks
+*.keystore
+
+# Xcode
+iosApp/*.xcodeproj/project.xcworkspace/xcuserdata/
+iosApp/*.xcodeproj/xcuserdata/
+xcuserdata/
+DerivedData/

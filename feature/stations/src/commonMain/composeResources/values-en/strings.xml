@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stations_title">Radio France</string>
+    <string name="stations_section_live">Live</string>
+    <string name="stations_section_web_radios">Web radios</string>
+    <string name="stations_section_local_radios">Local radios</string>
+    <string name="stations_show_all">Show all %1$d stations</string>
+    <string name="stations_show_less">Show less</string>
+    <string name="stations_error_title">Stations could not be loaded</string>
+    <string name="stations_error_message">Check your internet connection and try again.</string>
+    <string name="stations_retry">Retry</string>
+</resources>

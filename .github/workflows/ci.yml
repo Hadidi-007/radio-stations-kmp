@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Static analysis and unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+      # No API call in these checks: they also run on pull requests from forks, which get no secret.
+      - run: ./gradlew detekt jvmTest koverVerify -PallowMissingApiKey
+
+  android:
+    name: Android debug and release builds, lint
+    runs-on: ubuntu-latest
+    needs: checks
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+      # Pull requests from forks and from Dependabot get no secret: the APKs are then built without a key.
+      - run: ./gradlew :androidApp:assembleDebug :androidApp:assembleRelease :androidApp:lintDebug ${{ secrets.OPEN_API_KEY == '' && '-PallowMissingApiKey' || '' }}
+        env:
+          OPEN_API_KEY: ${{ secrets.OPEN_API_KEY }}
+
+  ios:
+    name: iOS framework
+    runs-on: macos-latest
+    needs: checks
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+      # Compiles and links every iosMain source set, which the JVM checks above never see, and runs the domain tests on iOS.
+      - run: ./gradlew :shared:linkDebugFrameworkIosSimulatorArm64 :core:domain:iosSimulatorArm64Test -PallowMissingApiKey

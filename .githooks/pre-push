@@ -1,0 +1,14 @@
+#!/bin/sh
+# Enable once per clone with: git config core.hooksPath .githooks
+./gradlew detekt jvmTest --quiet || {
+    echo "Static analysis or unit tests failed: push cancelled."
+    exit 1
+}
+
+# The iOS code is only compiled on a Mac with Xcode; CI covers it in any case.
+if [ "$(uname)" = "Darwin" ] && xcrun --find xcodebuild > /dev/null 2>&1; then
+    ./gradlew :shared:linkDebugFrameworkIosSimulatorArm64 :core:domain:iosSimulatorArm64Test --quiet || {
+        echo "The iOS framework does not compile or the domain tests fail on iOS: push cancelled."
+        exit 1
+    }
+fi

@@ -1,0 +1,20 @@
+# Latest diffusions of a station, newest first. Only those published as a podcast episode carry an audio file.
+# No `start`/`end` window: with one, or with a large `first`, the API is much slower and, past its
+# ~30 s time limit, answers an empty list instead of an error.
+query LatestEpisodes($station: StationsEnum!, $count: Int!) {
+    diffusions(station: $station, first: $count) {
+        edges {
+            node {
+                id
+                title
+                show {
+                    title
+                }
+                podcastEpisode {
+                    url
+                    duration
+                }
+            }
+        }
+    }
+}

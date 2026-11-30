@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stations_title">Radio France</string>
+    <string name="stations_section_live">En direct</string>
+    <string name="stations_section_web_radios">Webradios</string>
+    <string name="stations_section_local_radios">Radios locales</string>
+    <string name="stations_show_all">Afficher les %1$d stations</string>
+    <string name="stations_show_less">Réduire</string>
+    <string name="stations_error_title">Impossible de charger les stations</string>
+    <string name="stations_error_message">Vérifiez votre connexion internet puis réessayez.</string>
+    <string name="stations_retry">Réessayer</string>
+</resources>

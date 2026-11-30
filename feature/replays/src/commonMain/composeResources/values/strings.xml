@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="replays_title">Replays</string>
+    <string name="replays_error_title">Impossible de charger les replays</string>
+    <string name="replays_error_message">Vérifiez votre connexion internet puis réessayez.</string>
+    <string name="replays_empty_title">Aucun replay pour le moment</string>
+    <string name="replays_empty_message">Cette chaîne n’a pas publié d’épisode récemment.</string>
+    <string name="replays_refresh">Actualiser</string>
+    <string name="replays_retry">Réessayer</string>
+    <string name="replays_duration_minutes">%1$d min</string>
+    <string name="replays_remaining_minutes">Reste %1$d min</string>
+</resources>

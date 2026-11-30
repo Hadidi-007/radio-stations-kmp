@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Screen reader texts shared by every list that plays something (Direct, Replays) and by the player. -->
+    <string name="playback_play">Écouter</string>
+    <string name="playback_pause">Mettre en pause</string>
+    <string name="playback_state_playing">En cours de lecture</string>
+    <string name="playback_state_buffering">Chargement</string>
+    <string name="playback_state_paused">En pause</string>
+    <string name="playback_state_error">Erreur de lecture</string>
+</resources>

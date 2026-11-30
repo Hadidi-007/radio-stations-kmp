@@ -1,0 +1,29 @@
+# Overrides on top of the default detekt configuration (buildUponDefaultConfig = true).
+
+naming:
+  FunctionNaming:
+    ignoreAnnotated: [ 'Composable' ]
+
+complexity:
+  LongMethod:
+    ignoreAnnotated: [ 'Composable' ]
+  TooManyFunctions:
+    # An implementation of an interface has the functions its contract asks for: only its own are counted.
+    ignoreOverridden: true
+  LongParameterList:
+    ignoreAnnotated: [ 'Composable' ]
+    # Test fixtures give every field a default so that a test only names what it is about.
+    ignoreDefaultParameters: true
+
+style:
+  MagicNumber:
+    ignorePropertyDeclaration: true
+    excludes: [ '**/designsystem/**', '**/ui/**', '**/*Test.kt' ]
+  MaxLineLength:
+    maxLineLength: 140
+  UnusedPrivateMember:
+    ignoreAnnotated: [ 'Preview' ]
+
+formatting:
+  MaximumLineLength:
+    maxLineLength: 140

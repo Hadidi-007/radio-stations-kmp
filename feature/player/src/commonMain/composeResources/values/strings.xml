@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="player_live">DIRECT</string>
+    <string name="player_buffering">Chargement…</string>
+    <string name="player_paused">En pause</string>
+    <string name="player_error">Lecture impossible</string>
+    <string name="player_close">Fermer le lecteur</string>
+    <string name="player_open">Ouvrir le lecteur</string>
+    <string name="player_skip_back">Reculer de %1$d secondes</string>
+    <string name="player_skip_forward">Avancer de %1$d secondes</string>
+    <string name="player_progress">Position de lecture</string>
+    <!-- Shown under the bar and in the mini player; screen readers get player_remaining_spoken (mini player) or player_progress_state (full player). -->
+    <string name="player_remaining_short">-%1$s</string>
+    <string name="player_remaining_spoken">%1$d min restantes</string>
+    <string name="player_progress_state">%1$s écoulées, %2$s restantes</string>
+</resources>
