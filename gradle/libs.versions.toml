@@ -26,7 +26,7 @@ kermit = "2.2.0"
 
 # Tests
 kotest = "6.2.7"
-mockk = "1.14.12"
+mockk = "1.14.13"
 turbine = "1.2.1"
 konsist = "0.18.1"
 kover = "0.9.11"
