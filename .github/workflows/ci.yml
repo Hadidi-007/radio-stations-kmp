@@ -22,7 +22,7 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
       # No API call in these checks: they also run on pull requests from forks, which get no secret.
       - run: ./gradlew detekt jvmTest koverVerify -PallowMissingApiKey
 
@@ -36,7 +36,7 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
       # Pull requests from forks and from Dependabot get no secret: the APKs are then built without a key.
       - run: ./gradlew :androidApp:assembleDebug :androidApp:assembleRelease :androidApp:lintDebug ${{ secrets.OPEN_API_KEY == '' && '-PallowMissingApiKey' || '' }}
         env:
@@ -52,6 +52,6 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
       # Compiles and links every iosMain source set, which the JVM checks above never see, and runs the domain tests on iOS.
       - run: ./gradlew :shared:linkDebugFrameworkIosSimulatorArm64 :core:domain:iosSimulatorArm64Test -PallowMissingApiKey
